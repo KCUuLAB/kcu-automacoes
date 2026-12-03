@@ -79,7 +79,7 @@ Com uma subscrição do Claude que já tenhas, o plano gratuito da Cloudflare e 
 Não tal como está. A lógica (estado, reserva, callbacks) está separada do desenho da mensagem em [`aprovacao.py`](discord-aprovacoes/aprovacao.py), por isso dá para adaptar.
 
 **Tenho uma ideia.**
-Vai às [Discussions](https://github.com/KCUuLAB/.github/discussions/categories/ideas).
+Vai às [Discussions](https://github.com/orgs/KCUuLAB/discussions/categories/ideas).
 
 ## Mais do KCU Lab
 
