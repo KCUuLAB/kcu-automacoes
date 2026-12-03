@@ -1,5 +1,9 @@
 # KCU Automações 🤖
 
+<p align="center">
+  <img src=".github/capa.png" alt="kcu-automacoes" width="820">
+</p>
+
 [![Verificar](https://github.com/KCUuLAB/kcu-automacoes/actions/workflows/verificar.yml/badge.svg)](https://github.com/KCUuLAB/kcu-automacoes/actions/workflows/verificar.yml)
 
 **As automações que trabalham por nós, mas nunca decidem por nós.** A IA analisa pedidos no GitHub e prepara pull requests, o n8n prepara publicações e vigia o que é público, os webhooks chegam mesmo com o site protegido contra robôs. Tudo o que é importante passa por um **botão no Discord**, e só nós carregamos nele.
