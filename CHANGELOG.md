@@ -2,7 +2,7 @@
 
 Cada versão fica ligada ao episódio em que foi mostrada. As ideias da comunidade levam o nome de quem as deu.
 
-## [Por lançar]: 2026-12-03
+## [ep01] Conselho de IAs: 2026-12-03
 
 - **Conselho** (novo): o ChatGPT e o Gemini revêem o plano do Claude Code em duas rondas e fazem uma síntese. Skill para o Claude Code, aviso automático opcional e 14 testes sem gastar quota.
 
