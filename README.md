@@ -1,6 +1,6 @@
 # KCU Automações 🤖
 
-[![Verificar](https://github.com/KCUServices/kcu-automacoes/actions/workflows/verificar.yml/badge.svg)](https://github.com/KCUServices/kcu-automacoes/actions/workflows/verificar.yml)
+[![Verificar](https://github.com/KCUuLAB/kcu-automacoes/actions/workflows/verificar.yml/badge.svg)](https://github.com/KCUuLAB/kcu-automacoes/actions/workflows/verificar.yml)
 
 **As automações que trabalham por nós, mas nunca decidem por nós.** A IA analisa pedidos no GitHub e prepara pull requests, o n8n prepara publicações e vigia o que é público, os webhooks chegam mesmo com o site protegido contra robôs. Tudo o que é importante passa por um **botão no Discord**, e só nós carregamos nele.
 
@@ -79,14 +79,14 @@ Com uma subscrição do Claude que já tenhas, o plano gratuito da Cloudflare e 
 Não tal como está. A lógica (estado, reserva, callbacks) está separada do desenho da mensagem em [`aprovacao.py`](discord-aprovacoes/aprovacao.py), por isso dá para adaptar.
 
 **Tenho uma ideia.**
-Vai às [Discussions](https://github.com/orgs/KCUServices/discussions/categories/ideas).
+Vai às [Discussions](https://github.com/KCUuLAB/.github/discussions/categories/ideas).
 
-## Mais da KCU Services
+## Mais do KCU Lab
 
-O setup completo onde isto corre está no [kcu-stack](https://github.com/KCUServices/kcu-stack). Outros projetos em [github.com/KCUServices](https://github.com/KCUServices).
+O setup completo onde isto corre está no [kcu-stack](https://github.com/KCUuLAB/kcu-stack). Outras ferramentas em [github.com/KCUuLAB](https://github.com/KCUuLAB) e os vídeos no [YouTube](https://www.youtube.com/@KCUuLab).
 
 ## Licença
 
-[PolyForm Noncommercial 1.0.0](LICENSE): podes usar, estudar, alterar e partilhar **para uso pessoal e sem fins comerciais**. Vender, revender ou usar isto num negócio precisa de autorização: fala connosco no Instagram [@kcu.services](https://www.instagram.com/kcu.services).
+[PolyForm Noncommercial 1.0.0](LICENSE): podes usar, estudar, alterar e partilhar **para uso pessoal e sem fins comerciais**. Vender, revender ou usar isto num negócio precisa de autorização: fala connosco no Instagram [@kcuu.lab](https://www.instagram.com/kcuu.lab).
 
-**Marca e imagens:** o nome KCU, os logótipos e as imagens dos produtos são da KCU Services, com todos os direitos reservados. A licença cobre só o código e a documentação. Ver [MARCA.md](MARCA.md).
+**Marca e imagens:** o nome KCU, os logótipos e as imagens dos produtos são do KCU Lab, com todos os direitos reservados. A licença cobre só o código e a documentação. Ver [MARCA.md](MARCA.md).

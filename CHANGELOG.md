@@ -2,6 +2,10 @@
 
 Cada versão fica ligada ao episódio em que foi mostrada. As ideias da comunidade levam o nome de quem as deu.
 
+## Mudança de casa: 2026-12-03
+
+- O repositório passou da KCU Services para o **KCU Lab** ([github.com/KCUuLAB](https://github.com/KCUuLAB)), onde ficam as ferramentas grátis que aparecem nos vídeos. Os links antigos continuam a funcionar. Se já o tinhas clonado: `git remote set-url origin https://github.com/KCUuLAB/kcu-automacoes`.
+
 ## [ep00] Primeira versão pública: 2026-11-24
 
 - **Discord aprovações:** avisos e pedidos de aprovação com botões, só para os aprovadores da lista; API local com token e lista de IPs; modo empurrar (callback) e modo puxar; reserva de uso único; imagem com chave de 15 min; pode usar um bot só para isto ou uma segunda sessão (`Intents.none()`) de um bot que já tens.
