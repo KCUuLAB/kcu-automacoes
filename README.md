@@ -1,10 +1,31 @@
-# KCU Automações 🤖
+<div align="center"><a name="readme-top"></a>
 
-<p align="center">
-  <img src=".github/capa.png" alt="kcu-automacoes" width="820">
-</p>
+<img src=".github/capa.png" alt="KCU Automações" width="100%">
 
-[![Verificar](https://github.com/KCUuLAB/kcu-automacoes/actions/workflows/verificar.yml/badge.svg)](https://github.com/KCUuLAB/kcu-automacoes/actions/workflows/verificar.yml)
+# KCU Automações
+
+**Automações com aprovação no Discord: IA, webhooks e workflows n8n.**
+
+[▶️ YouTube](https://www.youtube.com/@KCUuLab) · [💬 Discord](https://discord.gg/PB48nVT9Ze) · [🎬 KCU Estúdio](https://whop.com/kcu-estudio-8e1c/) · [💡 Ideias](https://github.com/orgs/KCUuLAB/discussions/categories/ideas)
+
+[![Verificar](https://github.com/KCUuLAB/kcu-automacoes/actions/workflows/verificar.yml/badge.svg)](https://github.com/KCUuLAB/kcu-automacoes/actions/workflows/verificar.yml) [![][licenca]](LICENSE) [![][commit]](https://github.com/KCUuLAB/kcu-automacoes/commits) [![][discord]][discord-link] [![][youtube]][youtube-link] [![][instagram]][instagram-link]
+
+</div>
+
+<details>
+<summary><kbd>Índice</kbd></summary>
+
+- [Como encaixa](#como-encaixa)
+- [O que está aqui](#o-que-está-aqui)
+- [Princípios](#princípios)
+- [Começar](#começar)
+- [Episódios](#episódios)
+- [FAQ](#faq)
+- [Mais do KCU Lab](#mais-do-kcu-lab)
+- [💬 Comunidade](#-comunidade)
+- [Licença](#licença)
+
+</details>
 
 **As automações que trabalham por nós, mas nunca decidem por nós.** A IA analisa pedidos no GitHub e prepara pull requests, o n8n prepara publicações e vigia o que é público, os webhooks chegam mesmo com o site protegido contra robôs. Tudo o que é importante passa por um **botão no Discord**, e só nós carregamos nele.
 
@@ -31,6 +52,12 @@ flowchart LR
     n8n -- "só depois do clique" --> ig["📸 Instagram"]
 ```
 
+<div align="right">
+
+[![][voltar]](#readme-top)
+
+</div>
+
 ## O que está aqui
 
 | Pasta | O que faz | Corre em |
@@ -43,6 +70,12 @@ flowchart LR
 
 Cada pasta tem o seu README: o que faz, o que precisas, como instalar, a configuração, como testar e como desligar.
 
+<div align="right">
+
+[![][voltar]](#readme-top)
+
+</div>
+
 ## Princípios
 
 - **Nada público sem um clique humano.** Nem um PR no ramo principal, nem um comentário numa issue, nem uma publicação no Instagram. A IA e os workflows preparam; uma pessoa da lista de aprovadores decide.
@@ -53,10 +86,22 @@ Cada pasta tem o seu README: o que faz, o que precisas, como instalar, a configu
 - **APIs só na rede de casa**, com token **e** lista de IPs. O que tem de estar na Internet (o Worker, o webhook da imagem do Instagram) só aceita pedidos assinados ou com uma chave de uso curto.
 - **Testar sem consequências.** Tudo tem um modo `[teste]`: cliques simulados, contentores do Instagram que nunca são publicados, avisos marcados.
 
+<div align="right">
+
+[![][voltar]](#readme-top)
+
+</div>
+
 ## Começar
 
 1. Instala o [`discord-aprovacoes`](discord-aprovacoes) e confirma com `ferramenta.py aviso-teste alertas`.
 2. Escolhe o resto pela ordem que te der jeito: cada pasta só depende do `discord-aprovacoes`.
+
+<div align="right">
+
+[![][voltar]](#readme-top)
+
+</div>
 
 ## Episódios
 
@@ -65,6 +110,12 @@ Cada pasta tem o seu README: o que faz, o que precisas, como instalar, a configu
 | 00 | *em breve* | [ep00](../../tree/ep00) | Primeira versão pública |
 
 O que mudou em cada versão está no [CHANGELOG](CHANGELOG.md).
+
+<div align="right">
+
+[![][voltar]](#readme-top)
+
+</div>
 
 ## FAQ
 
@@ -86,12 +137,57 @@ Não tal como está. A lógica (estado, reserva, callbacks) está separada do de
 **Tenho uma ideia.**
 Vai às [Discussions](https://github.com/orgs/KCUuLAB/discussions/categories/ideas).
 
+<div align="right">
+
+[![][voltar]](#readme-top)
+
+</div>
+
 ## Mais do KCU Lab
 
 O setup completo onde isto corre está no [kcu-stack](https://github.com/KCUuLAB/kcu-stack). Outras ferramentas em [github.com/KCUuLAB](https://github.com/KCUuLAB) e os vídeos no [YouTube](https://www.youtube.com/@KCUuLab).
+
+<div align="right">
+
+[![][voltar]](#readme-top)
+
+</div>
+
+## 💬 Comunidade
+
+| | |
+|---|---|
+| 💬 **[Discord do KCU Estúdio](https://discord.gg/PB48nVT9Ze)** | Conversa, tira dúvidas e pede ajuda privada por ticket. |
+| 💡 **[Ideias no GitHub](https://github.com/orgs/KCUuLAB/discussions/categories/ideas)** | Propõe melhorias: as boas entram, com o teu nome. |
+| ▶️ **[KCU Lab no YouTube](https://www.youtube.com/@KCUuLab)** | Vídeos completos, do início ao fim, sem cortes. |
+
+<div align="right">
+
+[![][voltar]](#readme-top)
+
+</div>
 
 ## Licença
 
 [PolyForm Noncommercial 1.0.0](LICENSE): podes usar, estudar, alterar e partilhar **para uso pessoal e sem fins comerciais**. Vender, revender ou usar isto num negócio precisa de autorização: fala connosco no Instagram [@kcuu.lab](https://www.instagram.com/kcuu.lab).
 
 **Marca e imagens:** o nome KCU, os logótipos e as imagens dos produtos são do KCU Lab, com todos os direitos reservados. A licença cobre só o código e a documentação. Ver [MARCA.md](MARCA.md).
+
+<div align="right">
+
+[![][voltar]](#readme-top)
+
+</div>
+
+
+[voltar]: https://img.shields.io/badge/VOLTAR_AO_TOPO-151515?style=flat-square&labelColor=black
+[discord]: https://img.shields.io/badge/Discord-comunidade-5865F2?style=flat-square&labelColor=black&logo=discord&logoColor=white
+[discord-link]: https://discord.gg/PB48nVT9Ze
+[instagram]: https://img.shields.io/badge/Instagram-kcuu.lab-E4405F?style=flat-square&labelColor=black&logo=instagram&logoColor=white
+[instagram-link]: https://www.instagram.com/kcuu.lab/
+[youtube]: https://img.shields.io/badge/YouTube-KCU_Lab-FF0000?style=flat-square&labelColor=black&logo=youtube&logoColor=white
+[youtube-link]: https://www.youtube.com/@KCUuLab
+[loja]: https://img.shields.io/badge/Loja-Whop-FA4616?style=flat-square&labelColor=black
+[loja-link]: https://whop.com/kcu-services/
+[licenca]: https://img.shields.io/badge/licença-PolyForm_NC_1.0-E2B04A?style=flat-square&labelColor=black
+[commit]: https://img.shields.io/github/last-commit/KCUuLAB/kcu-automacoes?style=flat-square&labelColor=black&color=E2B04A&label=atualizado
