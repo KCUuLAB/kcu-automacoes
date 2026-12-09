@@ -19,6 +19,7 @@ import time
 
 AQUI = pathlib.Path(__file__).resolve().parent
 GEMINI_MODELOS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3-flash-preview"]
+CODEX_ESFORCO = "high"   # bom raciocínio sem gastar tanto; xhigh só com --cruzado (decisões grandes)
 # (?<!...) evita apanhar palavras como task-scheduler ou risk-assessment
 CHAVES = re.compile(r"(?<![A-Za-z0-9])(?:AQ\.[A-Za-z0-9_\-.]{8,}|sk-[A-Za-z0-9_\-]{8,}|AIza[0-9A-Za-z_\-]{20,}"
                     r"|AKIA[0-9A-Z]{16}|github_pat_\w{20,}|gh[pousr]_[A-Za-z0-9]{20,})|\beyJ[\w-]{8,}\.eyJ[\w-]*")
@@ -34,14 +35,18 @@ REGRAS = (
 R1 = REGRAS + """
 
 Abaixo está um documento com o PEDIDO do dono e o RASCUNHO do Claude (o pedido como ele o entendeu e o plano).
-Verifica tudo o que o Claude disse: erros, o que falta, riscos, se o plano cumpre mesmo o pedido, e melhorias concretas.
-Responde EXATAMENTE com estas secções Markdown, por esta ordem:
-### Concordo com
-### Problemas
-### Falta
+Verifica tudo o que o Claude disse: erros, o que falta, riscos e se o plano cumpre mesmo o pedido.
+Responde EXATAMENTE com estas secções Markdown, por esta ordem, no máximo ~350 palavras no total:
+### Veredicto
+(uma linha: «Avança», «Avança com mudanças» ou «Não avances», e porquê numa frase)
+### Mudanças ao plano
+(no máximo 5, numeradas por prioridade; cada uma: o quê · porquê · como se confirma que ficou bem)
 ### Riscos
-### Proposta
-(na Proposta, uma lista numerada de mudanças concretas ao plano)
+(no máximo 3; cada um com impacto alto/médio/baixo)
+### O que está bem
+(no máximo 3 pontos curtos)
+### Perguntas ao dono
+(só decisões que só o dono pode tomar; no máximo 2; escreve «Nenhuma» se não houver)
 
 === DOCUMENTO ===
 {doc}
@@ -68,7 +73,8 @@ Lê a crítica do {outro} e responde EXATAMENTE com estas secções Markdown:
 
 SINTESE = REGRAS + """
 
-Junta estas duas listas finais numa só lista de consenso, numerada e por ordem de importância.
+Começa por uma linha «**Veredicto conjunto:** …» (se discordam no veredicto, diz os dois).
+Depois junta estas duas listas finais numa só lista de consenso, numerada e por ordem de importância (no máximo 8 itens).
 Cada item começa por [Ambos], [Só ChatGPT], [Só Gemini] ou [Discordam].
 Usa [Discordam] quando um rejeita o que o outro propõe (vê também as secções «Discordo») ou quando
 propõem formas diferentes de fazer a mesma coisa: um só item com as duas posições
@@ -121,6 +127,7 @@ def pedir_chatgpt(prompt, timeout, trabalho):
     vazia.mkdir(parents=True)
     saida = trabalho / f"{vazia.name}.txt"
     cmd = [exe("codex"), "exec", "--skip-git-repo-check", "--sandbox", "read-only", "--ephemeral",
+           "-c", f'model_reasoning_effort="{"xhigh" if MAXIMO else CODEX_ESFORCO}"',
            "--color", "never", "-C", str(vazia), "-o", str(saida), "-"]
     rc, out, err, passou = correr(cmd, prompt, timeout, vazia)
     texto = saida.read_text("utf-8", "replace").strip() if saida.exists() else ""
@@ -191,7 +198,10 @@ def em_paralelo(membros, prompts, timeout, trabalho):
         return {n: f.result() for n, f in fut.items()}
 
 
-def conselho(doc, membros=MEMBROS, timeout=300, trabalho=None):
+MAXIMO = False   # --cruzado liga também o raciocínio máximo do ChatGPT
+
+
+def conselho(doc, membros=MEMBROS, timeout=300, trabalho=None, cruzado=False):
     """Devolve (markdown, codigo_saida)."""
     trabalho = pathlib.Path(trabalho or AQUI / "trabalho" / dt.datetime.now().strftime("%Y%m%d-%H%M%S-%f"))
     trabalho.mkdir(parents=True, exist_ok=True)
@@ -203,7 +213,7 @@ def conselho(doc, membros=MEMBROS, timeout=300, trabalho=None):
         vivos = [n for n in nomes if r1[n]["ok"]]
 
         r2 = {}
-        if len(vivos) == 2:
+        if len(vivos) == 2 and cruzado:   # a ronda cruzada só quando se pede (--cruzado): gasta o dobro
             print("Ronda 2...", flush=True)
             a, b = vivos
             r2 = em_paralelo(membros, {
@@ -245,7 +255,7 @@ def conselho(doc, membros=MEMBROS, timeout=300, trabalho=None):
                                            else f"FALHOU: {r1[n]['info']}")
         if n in r2:
             linha += "; ronda 2: " + (f"ok ({r2[n]['s']} s)" if r2[n]["ok"] else f"FALHOU: {r2[n]['info']}")
-        elif r1[n]["ok"]:
+        elif r1[n]["ok"] and cruzado:
             linha += "; ronda 2: não correu (o outro falhou na ronda 1)"
         estado.append(linha)
 
@@ -267,7 +277,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="Conselho ChatGPT + Gemini")
     ap.add_argument("entrada")
     ap.add_argument("-o", "--saida")
-    ap.add_argument("--timeout", type=int, default=300, help="segundos por chamada")
+    ap.add_argument("--timeout", type=int, default=600, help="segundos por chamada")
+    ap.add_argument("--cruzado", action="store_true", help="2.ª ronda: cada um lê a crítica do outro (decisões grandes)")
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     entrada = pathlib.Path(a.entrada)
@@ -279,7 +290,11 @@ def main(argv=None):
     except UnicodeDecodeError:
         print(f"{entrada} não está em UTF-8: grava-o em UTF-8 e volta a tentar.", file=sys.stderr)
         return 2
-    md, rc = conselho(doc, timeout=a.timeout)
+    global MAXIMO
+    MAXIMO = a.cruzado
+    if len(doc) > 8000:
+        print(f"AVISO: o documento tem {len(doc)} caracteres; acima de 8000 gasta tokens sem melhorar o conselho. Resume-o.", flush=True)
+    md, rc = conselho(doc, timeout=a.timeout, cruzado=a.cruzado)
     saida = pathlib.Path(a.saida or entrada.with_name(entrada.stem + "-resultado.md"))
     saida.write_text(md, "utf-8")
     print(f"Resultado: {saida}", flush=True)

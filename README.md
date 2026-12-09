@@ -65,7 +65,7 @@ flowchart LR
 | [`discord-aprovacoes`](discord-aprovacoes) | Avisos e pedidos de aprovação com botões num canal do Discord; só os aprovadores da lista podem carregar. API local (`/aviso`, `/aprovacao`) com token e lista de IPs, estado em SQLite, serviço systemd. | Linux (VM, LXC, Raspberry Pi) |
 | [`melhorias-com-ia`](melhorias-com-ia) | Issue ou ideia no GitHub → análise com o Claude Code sem interface (a tua subscrição) num git worktree → PR + CI → **Aprovar/Recusar** no Discord → junta ou fecha com um comentário educado. | o teu PC (Windows ou Linux) |
 | [`recetor-webhooks-worker`](recetor-webhooks-worker) | Cloudflare Worker que recebe webhooks assinados (Standard Webhooks), guarda-os numa fila e deixa a casa ir buscá-los. Resolve o 403 do *Bot Fight Mode*. Com testes. | Cloudflare + Linux |
-| [`conselho`](conselho) | Antes de uma tarefa grande, o ChatGPT (Codex CLI) e o Gemini (Gemini CLI) revêem o plano do Claude Code e revêem-se um ao outro; sai uma síntese com onde concordam e onde não. Skill e aviso automático incluídos, com testes. | o teu PC (Windows ou Linux) |
+| [`conselho`](conselho) | Antes de uma tarefa grande, o ChatGPT (Codex CLI) e o Gemini (Gemini CLI) revêem o plano do Claude Code (e, com `--cruzado`, revêem-se um ao outro); sai um veredicto e uma síntese com onde concordam e onde não. Skill e aviso automático incluídos, com testes. | o teu PC (Windows ou Linux) |
 | [`n8n`](n8n) | Workflows prontos a importar: renovar tokens do Instagram, vigia de uptime, lembretes do que caduca, publicar no Instagram com aprovação, avisar erros. E a sonda que os ajuda. | n8n em Docker |
 
 Cada pasta tem o seu README: o que faz, o que precisas, como instalar, a configuração, como testar e como desligar.
@@ -108,6 +108,7 @@ Cada pasta tem o seu README: o que faz, o que precisas, como instalar, a configu
 | Ep. | Vídeo | Código | O que mudou |
 |---|---|---|---|
 | 00 | *em breve* | [ep00](../../tree/ep00) | Primeira versão pública |
+| 01 | *em breve* | [ep01](../../tree/ep01) | Conselho de IAs |
 
 O que mudou em cada versão está no [CHANGELOG](CHANGELOG.md).
 

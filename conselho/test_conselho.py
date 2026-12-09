@@ -27,7 +27,12 @@ class TestConselho(unittest.TestCase):
         self.tmp = tempfile.mkdtemp()
 
     def correr(self, membros):
-        return c.conselho("PEDIDO: apagar temporários", membros=membros, timeout=5, trabalho=self.tmp)
+        return c.conselho("PEDIDO: apagar temporários", membros=membros, timeout=5, trabalho=self.tmp, cruzado=True)
+
+    def test_por_defeito_so_uma_ronda(self):   # a ronda cruzada só com --cruzado
+        md, rc = c.conselho("PEDIDO: x", membros={"ChatGPT": bom("C"), "Gemini": bom("G")}, timeout=5, trabalho=self.tmp)
+        self.assertEqual(rc, 0); self.assertIn("## Ronda 1: Gemini", md); self.assertNotIn("Ronda 2", md); self.assertIn("## Acordo", md)
+        self.assertIn("### Veredicto", c.R1)
 
     def test_os_dois_bem(self):
         md, rc = self.correr({"ChatGPT": bom("C"), "Gemini": bom("G")})
