@@ -1,11 +1,12 @@
 # Conselho: o ChatGPT e o Gemini a rever o Claude
 
-Antes de uma tarefa grande, o Claude Code escreve o plano num `.md`. O **ChatGPT** (pelo Codex CLI) e o **Gemini** (pelo Gemini CLI) revêem-no, depois cada um lê a crítica do outro, e no fim sai uma síntese do que os dois acham. Quem decide e faz continua a ser o Claude.
+Antes de uma tarefa grande, o Claude Code escreve o plano num `.md`. O **ChatGPT** (pelo Codex CLI) e o **Gemini** (pelo Gemini CLI) revêem-no em paralelo e no fim sai uma síntese do que os dois acham, a começar por um veredicto («Avança», «Avança com mudanças» ou «Não avances»). Para decisões grandes, `--cruzado` junta uma segunda ronda em que cada um lê a crítica do outro. Quem decide e faz continua a ser o Claude.
 
 ```mermaid
 flowchart LR
     claude["🤖 Claude Code<br/>escreve o plano"] --> r1["Ronda 1<br/>ChatGPT e Gemini revêem"]
-    r1 --> r2["Ronda 2<br/>cada um lê o outro"]
+    r1 -. "--cruzado" .-> r2["Ronda 2<br/>cada um lê o outro"]
+    r1 --> acordo
     r2 --> acordo["Acordo<br/>[Ambos] [Discordam] [Só X]"]
     acordo --> claude2["🤖 Claude decide<br/>e faz a tarefa"]
 ```
@@ -14,8 +15,8 @@ flowchart LR
 
 | Ficheiro | O que faz |
 |---|---|
-| `conselho.py` | O motor: duas rondas em paralelo e a síntese. Recusa documentos com chaves. O Codex corre em modo só de leitura e o Gemini sem ferramentas de escrita, web ou terminal. |
-| `test_conselho.py` | 14 testes, sem gastar quota (os dois CLI são simulados). |
+| `conselho.py` | O motor: uma ronda em paralelo (duas com `--cruzado`) e a síntese, em respostas curtas com formato fixo. Recusa documentos com chaves. O Codex corre em modo só de leitura e o Gemini sem ferramentas de escrita, web ou terminal. |
+| `test_conselho.py` | 15 testes, sem gastar quota (os dois CLI são simulados). |
 | `SKILL.md` | A skill `conselho` para o Claude Code. |
 | `conselho_hook.py` | Opcional: lembra o Claude de usar o conselho em cada pedido grande. |
 
@@ -37,7 +38,13 @@ flowchart LR
 python conselho.py plano.md
 ```
 
-O resultado fica em `plano-resultado.md`. No Claude Code basta pedir «passa isto pelo conselho» ou escrever `/conselho <pedido>`.
+Para uma decisão grande, com a segunda ronda e o raciocínio máximo do ChatGPT (gasta o dobro):
+
+```powershell
+python conselho.py plano.md --cruzado
+```
+
+O resultado fica em `plano-resultado.md`. Cada chamada tem 10 minutos (`--timeout` em segundos) e, acima de 8000 caracteres, o `conselho.py` avisa que o plano devia ser resumido. No Claude Code basta pedir «passa isto pelo conselho» ou escrever `/conselho <pedido>`.
 
 ### Aviso automático (opcional)
 

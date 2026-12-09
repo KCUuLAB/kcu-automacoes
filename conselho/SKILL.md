@@ -5,7 +5,7 @@ description: Põe o ChatGPT e o Gemini a rever o plano do Claude antes de fazer 
 
 # Conselho
 
-O ChatGPT (pelo Codex CLI) e o Gemini (pelo Gemini CLI) são **conselheiros**: revêem o que o Claude escreveu e revêem-se um ao outro.
+O ChatGPT (pelo Codex CLI) e o Gemini (pelo Gemini CLI) são **conselheiros**: revêem o que o Claude escreveu e, com `--cruzado`, revêem-se um ao outro.
 Quem decide e executa é sempre o Claude.
 
 ## Passos
@@ -16,6 +16,7 @@ Quem decide e executa é sempre o Claude.
    - `## Plano`: passos numerados e concretos (ficheiros, comandos, como se testa).
 2. **Corre em segundo plano** (pode passar dos 10 minutos):
    `python <pasta do conselho>/conselho.py <caminho do .md>`
+   - Junta `--cruzado` só em decisões grandes: segunda ronda e raciocínio máximo, gasta o dobro.
    - Código 2 = ficheiro não encontrado ou não está em UTF-8.
    - Código 1 = os dois falharam; o resultado diz porquê.
    - Enquanto espera, não faz a tarefa.
