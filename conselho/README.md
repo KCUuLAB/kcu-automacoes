@@ -28,7 +28,7 @@ flowchart LR
    ```
 2. Entra nas contas:
    - **ChatGPT:** `codex login --device-auth` (precisa de uma subscrição do ChatGPT; nas definições de segurança da conta liga o início de sessão com código de dispositivo).
-   - **Gemini:** corre `gemini` e escolhe *Login with Google*, ou põe uma chave grátis do Google AI Studio na variável `GEMINI_API_KEY`.
+   - **Gemini:** cria uma chave grátis no Google AI Studio e põe-na na variável `GEMINI_API_KEY` (ou numa linha `GEMINI_API_KEY=...` em `~/.gemini/.env`). O *Login with Google* não serve: o Gemini CLI deixou de aceitar contas pessoais a 18/06/2026, e o conselho corre o Gemini numa pasta própria onde essa sessão não chega. Com a chave grátis só os modelos *lite* têm quota que chegue, e é esses que o `conselho.py` usa primeiro.
 3. Testa sem gastar nada: `python -m pytest test_conselho.py`
 4. Copia o `SKILL.md` para `~/.claude/skills/conselho/SKILL.md` e troca `<pasta do conselho>` pelo sítio onde puseste esta pasta.
 
