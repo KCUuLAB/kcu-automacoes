@@ -1,7 +1,7 @@
 """Conselho: o ChatGPT (Codex CLI) e o Gemini (Gemini CLI) revêem o rascunho do Claude.
 
-Uso: python conselho.py entrada.md [-o saida.md] [--timeout 300]
-Ronda 1 (paralela): cada um revê o rascunho. Ronda 2 (paralela): cada um lê a crítica do outro.
+Uso: python conselho.py entrada.md [-o saida.md] [--timeout 600] [--cruzado]
+Ronda 1 (paralela): cada um revê o rascunho. Ronda 2 (só com --cruzado): cada um lê a crítica do outro.
 Acordo: síntese curta (ChatGPT, ou Gemini se o ChatGPT falhar) das duas listas finais.
 Código de saída: 0 se pelo menos um respondeu na ronda 1, 1 se os dois falharam, 2 erro de uso.
 """
