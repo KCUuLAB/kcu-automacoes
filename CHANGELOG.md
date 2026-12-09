@@ -7,6 +7,7 @@ Cada versão fica ligada ao episódio em que foi mostrada. As ideias da comunida
 - **Conselho:** respostas curtas com formato fixo (veredicto, até 5 mudanças, riscos, o que está bem, perguntas ao dono) e uma síntese que começa pelo veredicto conjunto.
 - **Conselho:** por defeito só há uma ronda; a segunda (cada um lê o outro) e o raciocínio máximo do ChatGPT passam para `--cruzado`, para decisões grandes. Esforço de raciocínio do Codex fixado em `high`, 10 minutos por chamada e aviso quando o plano passa dos 8000 caracteres. 15 testes.
 - **README:** o episódio 01 entrou na tabela de episódios.
+- **Conselho, README:** o Gemini entra com a chave grátis do Google AI Studio. Tirámos o *Login with Google*, que já não funciona com contas pessoais e que o `conselho.py` não usa.
 
 ## [ep01] Conselho de IAs: 2026-12-03
 
