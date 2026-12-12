@@ -52,12 +52,6 @@ flowchart LR
     n8n -- "só depois do clique" --> ig["📸 Instagram"]
 ```
 
-<div align="right">
-
-[![][voltar]](#readme-top)
-
-</div>
-
 ## O que está aqui
 
 | Pasta | O que faz | Corre em |
@@ -70,12 +64,6 @@ flowchart LR
 
 Cada pasta tem o seu README: o que faz, o que precisas, como instalar, a configuração, como testar e como desligar.
 
-<div align="right">
-
-[![][voltar]](#readme-top)
-
-</div>
-
 ## Princípios
 
 - **Nada público sem um clique humano.** Nem um PR no ramo principal, nem um comentário numa issue, nem uma publicação no Instagram. A IA e os workflows preparam; uma pessoa da lista de aprovadores decide.
@@ -85,12 +73,6 @@ Cada pasta tem o seu README: o que faz, o que precisas, como instalar, a configu
 - **Segredos só em ficheiros de ambiente** (`chmod 600`) ou variáveis de utilizador, nunca no código nem nos JSON. Os exemplos (`.env.exemplo`, `config.exemplo.json`) não têm valores. O `.gitignore` deixa de fora os ficheiros reais.
 - **APIs só na rede de casa**, com token **e** lista de IPs. O que tem de estar na Internet (o Worker, o webhook da imagem do Instagram) só aceita pedidos assinados ou com uma chave de uso curto.
 - **Testar sem consequências.** Tudo tem um modo `[teste]`: cliques simulados, contentores do Instagram que nunca são publicados, avisos marcados.
-
-<div align="right">
-
-[![][voltar]](#readme-top)
-
-</div>
 
 ## Começar
 
@@ -112,12 +94,6 @@ Cada pasta tem o seu README: o que faz, o que precisas, como instalar, a configu
 
 O que mudou em cada versão está no [CHANGELOG](CHANGELOG.md).
 
-<div align="right">
-
-[![][voltar]](#readme-top)
-
-</div>
-
 ## FAQ
 
 **Preciso de tudo isto?**
@@ -138,21 +114,9 @@ Não tal como está. A lógica (estado, reserva, callbacks) está separada do de
 **Tenho uma ideia.**
 Vai às [Discussions](https://github.com/orgs/KCUuLAB/discussions/categories/ideas).
 
-<div align="right">
-
-[![][voltar]](#readme-top)
-
-</div>
-
 ## Mais do KCU Lab
 
 O setup completo onde isto corre está no [kcu-stack](https://github.com/KCUuLAB/kcu-stack). Outras ferramentas em [github.com/KCUuLAB](https://github.com/KCUuLAB) e os vídeos no [YouTube](https://www.youtube.com/@KCUuLab).
-
-<div align="right">
-
-[![][voltar]](#readme-top)
-
-</div>
 
 ## 💬 Comunidade
 
@@ -179,7 +143,6 @@ O setup completo onde isto corre está no [kcu-stack](https://github.com/KCUuLAB
 [![][voltar]](#readme-top)
 
 </div>
-
 
 [voltar]: https://img.shields.io/badge/VOLTAR_AO_TOPO-151515?style=flat-square&labelColor=black
 [discord]: https://img.shields.io/badge/Discord-comunidade-5865F2?style=flat-square&labelColor=black&logo=discord&logoColor=white
