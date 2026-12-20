@@ -1,83 +1,83 @@
 <div align="center"><a name="readme-top"></a>
 
-<img src=".github/capa.png" alt="KCU Automações" width="100%">
+<img src=".github/capa-en.png" alt="KCU Automações" width="100%">
 
 # KCU Automações
 
-**Automações com aprovação no Discord: IA, webhooks e workflows n8n.**
+**Automations with approval on Discord: AI, webhooks and n8n workflows.**
 
-[▶️ YouTube](https://www.youtube.com/@KCUuLab) · [💬 Discord](https://discord.gg/PB48nVT9Ze) · [🎬 KCU Estúdio](https://whop.com/kcu-estudio-8e1c/) · [💡 Ideias](https://github.com/orgs/KCUuLAB/discussions/categories/ideas)
+**English** · [Português (Portugal)](README.pt-PT.md)
 
-[![Verificar](https://github.com/KCUuLAB/kcu-automacoes/actions/workflows/verificar.yml/badge.svg)](https://github.com/KCUuLAB/kcu-automacoes/actions/workflows/verificar.yml) [![][licenca]](LICENSE) [![][commit]](https://github.com/KCUuLAB/kcu-automacoes/commits) [![][discord]][discord-link] [![][youtube]][youtube-link] [![][instagram]][instagram-link]
+[▶️ YouTube](https://www.youtube.com/@KCUuLab) · [💬 Discord](https://discord.gg/PB48nVT9Ze) · [🎬 KCU Estúdio](https://whop.com/kcu-estudio-8e1c/) · [💡 Ideas](https://github.com/orgs/KCUuLAB/discussions/categories/ideas)
+
+[![Check](https://github.com/KCUuLAB/kcu-automacoes/actions/workflows/verificar.yml/badge.svg)](https://github.com/KCUuLAB/kcu-automacoes/actions/workflows/verificar.yml) [![][licenca]](LICENSE) [![][commit]](https://github.com/KCUuLAB/kcu-automacoes/commits) [![][discord]][discord-link] [![][youtube]][youtube-link] [![][instagram]][instagram-link]
 
 </div>
 
 <details>
-<summary><kbd>Índice</kbd></summary>
+<summary><kbd>Contents</kbd></summary>
 
-- [Como encaixa](#como-encaixa)
-- [O que está aqui](#o-que-está-aqui)
-- [Princípios](#princípios)
-- [Começar](#começar)
-- [Episódios](#episódios)
+- [How it fits together](#how-it-fits-together)
+- [What is here](#what-is-here)
+- [Principles](#principles)
+- [Getting started](#getting-started)
+- [Episodes](#episodes)
 - [FAQ](#faq)
-- [Mais do KCU Lab](#mais-do-kcu-lab)
-- [💬 Comunidade](#-comunidade)
-- [Licença](#licença)
+- [More from KCU Lab](#more-from-kcu-lab)
+- [💬 Community](#-community)
+- [Licence](#licence)
 
 </details>
 
-**As automações que trabalham por nós, mas nunca decidem por nós.** A IA analisa pedidos no GitHub e prepara pull requests, o n8n prepara publicações e vigia o que é público, os webhooks chegam mesmo com o site protegido contra robôs. Tudo o que é importante passa por um **botão no Discord**, e só nós carregamos nele.
+**Automations that work for us, but never decide for us.** The AI analyses requests on GitHub and prepares pull requests, n8n prepares posts and watches what is public, and webhooks get through even when the site is protected against bots. Everything important goes through a **button on Discord**, and only we press it.
 
-> São as mesmas automações que usamos todos os dias, só que limpas de tudo o que é nosso. Pega, lê, adapta ao teu.
->
-> *Automations we run every day: Discord approval buttons with a small local API, GitHub issue → AI analysis (headless Claude Code) → PR → approve in Discord, a Cloudflare Worker that queues signed webhooks for your homelab, and n8n workflows for Instagram token refresh, uptime, expiry reminders and approved Instagram publishing. (In Portuguese.)*
+> These are the same automations we use every day, just cleaned of everything that is ours. Take them, read them, adapt them to your own setup.
 
-## Como encaixa
+## How it fits together
 
 ```mermaid
 flowchart LR
-    gh["🐙 GitHub<br/>issues e ideias"] --> mel["🛠️ melhorias-com-ia<br/>claude -p num worktree"]
+    gh["🐙 GitHub<br/>issues and ideas"] --> mel["🛠️ melhorias-com-ia<br/>claude -p in a worktree"]
     mel -- "PR + CI" --> gh
-    pasta["📁 Pasta no PC<br/>imagem + legenda"] --> n8n["⚙️ n8n<br/>workflows"]
-    forn["🛒 Webhooks<br/>(ex.: loja)"] --> worker["☁️ recetor-webhooks-worker<br/>Cloudflare"]
-    worker -- "a casa vai buscar" --> n8n
-    sonda["🔌 sonda<br/>tokens, TLS, túnel"] <--> n8n
-    mel -- "pedir aprovação" --> apr["🔘 discord-aprovacoes<br/>API local + botões"]
-    n8n -- "avisos e aprovações" --> apr
+    pasta["📁 Folder on the PC<br/>image + caption"] --> n8n["⚙️ n8n<br/>workflows"]
+    forn["🛒 Webhooks<br/>(e.g. shop)"] --> worker["☁️ recetor-webhooks-worker<br/>Cloudflare"]
+    worker -- "home fetches them" --> n8n
+    sonda["🔌 sonda<br/>tokens, TLS, tunnel"] <--> n8n
+    mel -- "ask for approval" --> apr["🔘 discord-aprovacoes<br/>local API + buttons"]
+    n8n -- "notices and approvals" --> apr
     apr --> discord["💬 Discord<br/>#alertas · #aprovacoes · #melhorias"]
-    discord -- "clique de um aprovador" --> apr
-    apr -- "decisão" --> mel
-    apr -- "decisão" --> n8n
-    n8n -- "só depois do clique" --> ig["📸 Instagram"]
+    discord -- "click from an approver" --> apr
+    apr -- "decision" --> mel
+    apr -- "decision" --> n8n
+    n8n -- "only after the click" --> ig["📸 Instagram"]
 ```
 
-## O que está aqui
+## What is here
 
-| Pasta | O que faz | Corre em |
+| Folder | What it does | Runs on |
 |---|---|---|
-| [`discord-aprovacoes`](discord-aprovacoes) | Avisos e pedidos de aprovação com botões num canal do Discord; só os aprovadores da lista podem carregar. API local (`/aviso`, `/aprovacao`) com token e lista de IPs, estado em SQLite, serviço systemd. | Linux (VM, LXC, Raspberry Pi) |
-| [`melhorias-com-ia`](melhorias-com-ia) | Issue ou ideia no GitHub → análise com o Claude Code sem interface (a tua subscrição) num git worktree → PR + CI → **Aprovar/Recusar** no Discord → junta ou fecha com um comentário educado. | o teu PC (Windows ou Linux) |
-| [`recetor-webhooks-worker`](recetor-webhooks-worker) | Cloudflare Worker que recebe webhooks assinados (Standard Webhooks), guarda-os numa fila e deixa a casa ir buscá-los. Resolve o 403 do *Bot Fight Mode*. Com testes. | Cloudflare + Linux |
-| [`conselho`](conselho) | Antes de uma tarefa grande, o ChatGPT (Codex CLI) e o Gemini (Gemini CLI) revêem o plano do Claude Code (e, com `--cruzado`, revêem-se um ao outro); sai um veredicto e uma síntese com onde concordam e onde não. Skill e aviso automático incluídos, com testes. | o teu PC (Windows ou Linux) |
-| [`n8n`](n8n) | Workflows prontos a importar: renovar tokens do Instagram, vigia de uptime, lembretes do que caduca, publicar no Instagram com aprovação, avisar erros. E a sonda que os ajuda. | n8n em Docker |
+| [`discord-aprovacoes`](discord-aprovacoes) | Notices and approval requests with buttons in a Discord channel; only the approvers on the list can press them. Local API (`/aviso`, `/aprovacao`) with a token and an IP list, state in SQLite, systemd service. | Linux (VM, LXC, Raspberry Pi) |
+| [`melhorias-com-ia`](melhorias-com-ia) | Issue or idea on GitHub → analysis with headless Claude Code (your subscription) in a git worktree → PR + CI → **Aprovar/Recusar** (Approve/Reject) on Discord → merges or closes with a polite comment. | your PC (Windows or Linux) |
+| [`recetor-webhooks-worker`](recetor-webhooks-worker) | Cloudflare Worker that receives signed webhooks (Standard Webhooks), stores them in a queue and lets your home server fetch them. It solves the 403 from *Bot Fight Mode*. With tests. | Cloudflare + Linux |
+| [`conselho`](conselho) | Before a big task, ChatGPT (Codex CLI) and Gemini (Gemini CLI) review Claude Code's plan (and, with `--cruzado`, review each other); you get a verdict and a summary of where they agree and where they do not. Skill and automatic notice included, with tests. | your PC (Windows or Linux) |
+| [`n8n`](n8n) | Ready-to-import workflows: renew Instagram tokens, uptime watchdog, reminders of what expires, publish on Instagram with approval, report errors. And the probe that helps them. | n8n in Docker |
 
-Cada pasta tem o seu README: o que faz, o que precisas, como instalar, a configuração, como testar e como desligar.
+Each folder has its own README: what it does, what you need, how to install it, the configuration, how to test it and how to turn it off.
 
-## Princípios
+## Principles
 
-- **Nada público sem um clique humano.** Nem um PR no ramo principal, nem um comentário numa issue, nem uma publicação no Instagram. A IA e os workflows preparam; uma pessoa da lista de aprovadores decide.
-- **Uma vez só.** Cada aprovação só pode ser executada uma vez (`reservar`): dois cliques, um callback repetido ou uma tarefa agendada nunca fazem nada a dobrar.
-- **Nunca falar com clientes sozinho.** Estas automações não mandam mensagens a ninguém em teu nome. Avisam-te a ti.
-- **Nunca gastar dinheiro.** Nada aqui compra, paga ou mexe em preços. A análise com IA usa o login da tua subscrição do Claude e tira do ambiente qualquer chave de API paga (`ANTHROPIC_*`). O Worker cabe no plano gratuito da Cloudflare.
-- **Segredos só em ficheiros de ambiente** (`chmod 600`) ou variáveis de utilizador, nunca no código nem nos JSON. Os exemplos (`.env.exemplo`, `config.exemplo.json`) não têm valores. O `.gitignore` deixa de fora os ficheiros reais.
-- **APIs só na rede de casa**, com token **e** lista de IPs. O que tem de estar na Internet (o Worker, o webhook da imagem do Instagram) só aceita pedidos assinados ou com uma chave de uso curto.
-- **Testar sem consequências.** Tudo tem um modo `[teste]`: cliques simulados, contentores do Instagram que nunca são publicados, avisos marcados.
+- **Nothing public without a human click.** Not a PR on the main branch, not a comment on an issue, not a post on Instagram. The AI and the workflows prepare; a person on the approvers list decides.
+- **Only once.** Each approval can only be executed once (`reservar`): two clicks, a repeated callback or a scheduled task never do anything twice.
+- **Never talk to customers on their own.** These automations do not message anyone on your behalf. They notify you.
+- **Never spend money.** Nothing here buys, pays or touches prices. The AI analysis uses your Claude subscription login and removes any paid API key (`ANTHROPIC_*`) from the environment. The Worker fits in Cloudflare's free plan.
+- **Secrets only in environment files** (`chmod 600`) or user variables, never in the code or in the JSON files. The examples (`.env.exemplo`, `config.exemplo.json`) have no values. The `.gitignore` leaves the real files out.
+- **APIs only on the home network**, with a token **and** an IP list. What has to be on the Internet (the Worker, the Instagram image webhook) only accepts signed requests or a short-lived key.
+- **Test without consequences.** Everything has a `[teste]` mode: simulated clicks, Instagram containers that are never published, marked notices.
 
-## Começar
+## Getting started
 
-1. Instala o [`discord-aprovacoes`](discord-aprovacoes) e confirma com `ferramenta.py aviso-teste alertas`.
-2. Escolhe o resto pela ordem que te der jeito: cada pasta só depende do `discord-aprovacoes`.
+1. Install [`discord-aprovacoes`](discord-aprovacoes) and confirm with `ferramenta.py aviso-teste alertas`.
+2. Choose the rest in whatever order suits you: each folder only depends on `discord-aprovacoes`.
 
 <div align="right">
 
@@ -85,46 +85,46 @@ Cada pasta tem o seu README: o que faz, o que precisas, como instalar, a configu
 
 </div>
 
-## Episódios
+## Episodes
 
-| Ep. | Vídeo | Código | O que mudou |
+| Ep. | Video | Code | What changed |
 |---|---|---|---|
-| 00 | *em breve* | [ep00](../../tree/ep00) | Primeira versão pública |
-| 01 | *em breve* | [ep01](../../tree/ep01) | Conselho de IAs |
+| 00 | *coming soon* | [ep00](../../tree/ep00) | First public version |
+| 01 | *coming soon* | [ep01](../../tree/ep01) | AI council |
 
-O que mudou em cada versão está no [CHANGELOG](CHANGELOG.md).
+What changed in each version is in the [CHANGELOG](CHANGELOG.md).
 
 ## FAQ
 
-**Preciso de tudo isto?**
-Não. O `discord-aprovacoes` é a base; o resto é à escolha. Os workflows de *uptime* e prazos, por exemplo, só precisam dele e do n8n.
+**Do I need all of this?**
+No. `discord-aprovacoes` is the base; the rest is your choice. The *uptime* and deadline workflows, for example, only need it and n8n.
 
-**Posso usar o bot que já tenho no servidor?**
-Podes: o serviço liga-se como uma segunda sessão com `Intents.none()` e só trata os botões com o seu prefixo. Os cuidados estão no [README do discord-aprovacoes](discord-aprovacoes#opção-b--uma-segunda-sessão-de-um-bot-que-já-tens). Se não quiseres pensar nisso, cria um bot só para isto.
+**Can I use the bot I already have on the server?**
+You can: the service connects as a second session with `Intents.none()` and only handles the buttons with its own prefix. The precautions are in the [discord-aprovacoes README](discord-aprovacoes#opção-b--uma-segunda-sessão-de-um-bot-que-já-tens). If you do not want to think about that, create a bot just for this.
 
-**A IA pode fazer asneiras no meu repositório?**
-Pode propor asneiras, não as pode juntar. Corre num worktree separado, só lê e edita ficheiros (sem terminal nem web), as regras recusam alterações grandes, em caminhos proibidos ou com dados privados, e o ramo principal só muda com o teu clique e o CI verde.
+**Can the AI mess up my repository?**
+It can propose a mess, but it cannot merge one. It runs in a separate worktree, only reads and edits files (no terminal and no web), the rules refuse changes that are big, in forbidden paths or with private data, and the main branch only changes with your click and a green CI.
 
-**Quanto custa?**
-Com uma subscrição do Claude que já tenhas, o plano gratuito da Cloudflare e o n8n *self-hosted*: 0 € extra.
+**How much does it cost?**
+With a Claude subscription you already have, Cloudflare's free plan and *self-hosted* n8n: €0 extra.
 
-**Funciona com Slack ou Telegram em vez do Discord?**
-Não tal como está. A lógica (estado, reserva, callbacks) está separada do desenho da mensagem em [`aprovacao.py`](discord-aprovacoes/aprovacao.py), por isso dá para adaptar.
+**Does it work with Slack or Telegram instead of Discord?**
+Not as it is. The logic (state, reservation, callbacks) is kept apart from the message layout in [`aprovacao.py`](discord-aprovacoes/aprovacao.py), so it can be adapted.
 
-**Tenho uma ideia.**
-Vai às [Discussions](https://github.com/orgs/KCUuLAB/discussions/categories/ideas).
+**I have an idea.**
+Go to the [Discussions](https://github.com/orgs/KCUuLAB/discussions/categories/ideas).
 
-## Mais do KCU Lab
+## More from KCU Lab
 
-O setup completo onde isto corre está no [kcu-stack](https://github.com/KCUuLAB/kcu-stack). Outras ferramentas em [github.com/KCUuLAB](https://github.com/KCUuLAB) e os vídeos no [YouTube](https://www.youtube.com/@KCUuLab).
+The complete setup where this runs is in [kcu-stack](https://github.com/KCUuLAB/kcu-stack). Other tools at [github.com/KCUuLAB](https://github.com/KCUuLAB) and the videos on [YouTube](https://www.youtube.com/@KCUuLab).
 
-## 💬 Comunidade
+## 💬 Community
 
 | | |
 |---|---|
-| 💬 **[Discord do KCU Estúdio](https://discord.gg/PB48nVT9Ze)** | Conversa, tira dúvidas e pede ajuda privada por ticket. |
-| 💡 **[Ideias no GitHub](https://github.com/orgs/KCUuLAB/discussions/categories/ideas)** | Propõe melhorias: as boas entram, com o teu nome. |
-| ▶️ **[KCU Lab no YouTube](https://www.youtube.com/@KCUuLab)** | Vídeos completos, do início ao fim, sem cortes. |
+| 💬 **[KCU Estúdio Discord](https://discord.gg/PB48nVT9Ze)** | Chat, ask questions and get private help by ticket. |
+| 💡 **[Ideas on GitHub](https://github.com/orgs/KCUuLAB/discussions/categories/ideas)** | Suggest improvements: the good ones go in, with your name. |
+| ▶️ **[KCU Lab on YouTube](https://www.youtube.com/@KCUuLab)** | Full videos, from start to finish, with no cuts. |
 
 <div align="right">
 
@@ -132,11 +132,11 @@ O setup completo onde isto corre está no [kcu-stack](https://github.com/KCUuLAB
 
 </div>
 
-## Licença
+## Licence
 
-[PolyForm Noncommercial 1.0.0](LICENSE): podes usar, estudar, alterar e partilhar **para uso pessoal e sem fins comerciais**. Vender, revender ou usar isto num negócio precisa de autorização: fala connosco no Instagram [@kcuu.lab](https://www.instagram.com/kcuu.lab).
+[PolyForm Noncommercial 1.0.0](LICENSE): you can use, study, change and share this **for personal, non-commercial use**. Selling, reselling or using this in a business needs permission: talk to us on Instagram [@kcuu.lab](https://www.instagram.com/kcuu.lab).
 
-**Marca e imagens:** o nome KCU, os logótipos e as imagens dos produtos são do KCU Lab, com todos os direitos reservados. A licença cobre só o código e a documentação. Ver [MARCA.md](MARCA.md).
+**Brand and images:** the KCU name, the logos and the product images belong to KCU Lab, all rights reserved. The licence covers only the code and the documentation. See [MARCA.md](MARCA.md).
 
 <div align="right">
 
@@ -145,7 +145,7 @@ O setup completo onde isto corre está no [kcu-stack](https://github.com/KCUuLAB
 </div>
 
 [voltar]: https://img.shields.io/badge/VOLTAR_AO_TOPO-151515?style=flat-square&labelColor=black
-[discord]: https://img.shields.io/badge/Discord-comunidade-5865F2?style=flat-square&labelColor=black&logo=discord&logoColor=white
+[discord]: https://img.shields.io/badge/Discord-community-5865F2?style=flat-square&labelColor=black&logo=discord&logoColor=white
 [discord-link]: https://discord.gg/PB48nVT9Ze
 [instagram]: https://img.shields.io/badge/Instagram-kcuu.lab-E4405F?style=flat-square&labelColor=black&logo=instagram&logoColor=white
 [instagram-link]: https://www.instagram.com/kcuu.lab/
@@ -153,5 +153,5 @@ O setup completo onde isto corre está no [kcu-stack](https://github.com/KCUuLAB
 [youtube-link]: https://www.youtube.com/@KCUuLab
 [loja]: https://img.shields.io/badge/Loja-Whop-FA4616?style=flat-square&labelColor=black
 [loja-link]: https://whop.com/kcu-services/
-[licenca]: https://img.shields.io/badge/licença-PolyForm_NC_1.0-E2B04A?style=flat-square&labelColor=black
-[commit]: https://img.shields.io/github/last-commit/KCUuLAB/kcu-automacoes?style=flat-square&labelColor=black&color=E2B04A&label=atualizado
+[licenca]: https://img.shields.io/badge/licence-PolyForm_NC_1.0-E2B04A?style=flat-square&labelColor=black
+[commit]: https://img.shields.io/github/last-commit/KCUuLAB/kcu-automacoes?style=flat-square&labelColor=black&color=E2B04A&label=updated
