@@ -29,9 +29,9 @@
 
 </details>
 
-**Automations that work for us, but never decide for us.** The AI analyses requests on GitHub and prepares pull requests, n8n prepares posts and watches what is public, and webhooks get through even when the site is protected against bots. Everything important goes through a **button on Discord**, and only we press it.
+**Automations that work for us, but never decide for us.** The AI analyses requests on GitHub and prepares pull requests, n8n prepares posts and watches what is public, and webhooks get through even when the site is protected against bots. Everything important goes through a **button on Discord**, and only the people you choose can press it.
 
-> These are the same automations we use every day, just cleaned of everything that is ours. Take them, read them, adapt them to your own setup.
+> Each folder is independent and comes with no keys or addresses. Take it, read it, adapt it to your own setup.
 
 ## How it fits together
 
@@ -116,7 +116,7 @@ Go to the [Discussions](https://github.com/orgs/KCUuLAB/discussions/categories/i
 
 ## More from KCU Lab
 
-The complete setup where this runs is in [kcu-stack](https://github.com/KCUuLAB/kcu-stack). Other tools at [github.com/KCUuLAB](https://github.com/KCUuLAB) and the videos on [YouTube](https://www.youtube.com/@KCUuLab).
+The guide to building a home server is [kcu-stack](https://github.com/KCUuLAB/kcu-stack). Other tools at [github.com/KCUuLAB](https://github.com/KCUuLAB) and the videos on [YouTube](https://www.youtube.com/@KCUuLab).
 
 ## 💬 Community
 

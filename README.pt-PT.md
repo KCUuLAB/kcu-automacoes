@@ -31,7 +31,7 @@
 
 **As automações que trabalham por nós, mas nunca decidem por nós.** A IA analisa pedidos no GitHub e prepara pull requests, o n8n prepara publicações e vigia o que é público, os webhooks chegam mesmo com o site protegido contra robôs. Tudo o que é importante passa por um **botão no Discord**, e só nós carregamos nele.
 
-> São as mesmas automações que usamos todos os dias, só que limpas de tudo o que é nosso. Pega, lê, adapta ao teu.
+> Cada pasta é independente e vem sem chaves nem endereços. Pega, lê, adapta ao teu.
 
 ## Como encaixa
 
@@ -116,7 +116,7 @@ Vai às [Discussions](https://github.com/orgs/KCUuLAB/discussions/categories/ide
 
 ## Mais do KCU Lab
 
-O setup completo onde isto corre está no [kcu-stack](https://github.com/KCUuLAB/kcu-stack). Outras ferramentas em [github.com/KCUuLAB](https://github.com/KCUuLAB) e os vídeos no [YouTube](https://www.youtube.com/@KCUuLab).
+O guia para montares um servidor em casa é o [kcu-stack](https://github.com/KCUuLAB/kcu-stack). Outras ferramentas em [github.com/KCUuLAB](https://github.com/KCUuLAB) e os vídeos no [YouTube](https://www.youtube.com/@KCUuLab).
 
 ## 💬 Comunidade
 
