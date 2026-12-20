@@ -77,7 +77,15 @@ Each folder has its own README: what it does, what you need, how to install it, 
 ## Getting started
 
 1. Install [`discord-aprovacoes`](discord-aprovacoes) and confirm with `ferramenta.py aviso-teste alertas`.
-2. Choose the rest in whatever order suits you: each folder only depends on `discord-aprovacoes`.
+2. Choose the rest in whatever order suits you. Not everything needs `discord-aprovacoes`:
+
+| Component | Required | Optional | How to test |
+|---|---|---|---|
+| [`discord-aprovacoes`](discord-aprovacoes) | Linux with systemd, Python 3.10+, a Discord bot | — | `ferramenta.py aviso-teste alertas` |
+| [`melhorias-com-ia`](melhorias-com-ia) | `discord-aprovacoes`, Git, GitHub CLI, Claude Code, CI on the repository | — | a test issue, declined on Discord |
+| [`recetor-webhooks-worker`](recetor-webhooks-worker) | Cloudflare account, Node.js 20+, a Linux machine at home | `discord-aprovacoes`, for failure notices | `node teste.mjs` and `python teste_puxar.py` |
+| [`conselho`](conselho) | Python, Codex CLI or Gemini CLI | the other reviewer; the Claude Code skill | `python -m unittest test_conselho` |
+| [`n8n`](n8n) | n8n in Docker, `discord-aprovacoes` for notices and approvals | the [`sonda`](n8n/sonda), only for tokens and deadlines | a manual run in n8n, with `[teste]` |
 
 <div align="right">
 
@@ -97,7 +105,7 @@ What changed in each version is in the [CHANGELOG](CHANGELOG.md).
 ## FAQ
 
 **Do I need all of this?**
-No. `discord-aprovacoes` is the base; the rest is your choice. The *uptime* and deadline workflows, for example, only need it and n8n.
+No. `conselho` and `recetor-webhooks-worker` work on their own. The others use `discord-aprovacoes` to warn and to ask for approval. The *uptime* and deadline workflows, for example, only need it and n8n.
 
 **Can I use the bot I already have on the server?**
 You can: the service connects as a second session with `Intents.none()` and only handles the buttons with its own prefix. The precautions are in the [discord-aprovacoes README](discord-aprovacoes#opção-b--uma-segunda-sessão-de-um-bot-que-já-tens). If you do not want to think about that, create a bot just for this.

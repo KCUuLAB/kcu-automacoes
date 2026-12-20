@@ -29,7 +29,7 @@
 
 </details>
 
-**As automações que trabalham por nós, mas nunca decidem por nós.** A IA analisa pedidos no GitHub e prepara pull requests, o n8n prepara publicações e vigia o que é público, os webhooks chegam mesmo com o site protegido contra robôs. Tudo o que é importante passa por um **botão no Discord**, e só nós carregamos nele.
+**As automações que trabalham por nós, mas nunca decidem por nós.** A IA analisa pedidos no GitHub e prepara pull requests, o n8n prepara publicações e vigia o que é público, os webhooks chegam mesmo com o site protegido contra robôs. Tudo o que é importante passa por um **botão no Discord**, e só carregam nele as pessoas que escolheres.
 
 > Cada pasta é independente e vem sem chaves nem endereços. Pega, lê, adapta ao teu.
 
@@ -77,7 +77,15 @@ Cada pasta tem o seu README: o que faz, o que precisas, como instalar, a configu
 ## Começar
 
 1. Instala o [`discord-aprovacoes`](discord-aprovacoes) e confirma com `ferramenta.py aviso-teste alertas`.
-2. Escolhe o resto pela ordem que te der jeito: cada pasta só depende do `discord-aprovacoes`.
+2. Escolhe o resto pela ordem que te der jeito. Nem tudo precisa do `discord-aprovacoes`:
+
+| Componente | Obrigatório | Opcional | Como testar |
+|---|---|---|---|
+| [`discord-aprovacoes`](discord-aprovacoes) | Linux com systemd, Python 3.10+, um bot do Discord | — | `ferramenta.py aviso-teste alertas` |
+| [`melhorias-com-ia`](melhorias-com-ia) | `discord-aprovacoes`, Git, GitHub CLI, Claude Code, CI no repositório | — | uma issue de teste, recusada no Discord |
+| [`recetor-webhooks-worker`](recetor-webhooks-worker) | conta Cloudflare, Node.js 20+, um Linux em casa | `discord-aprovacoes`, para avisos de falhas | `node teste.mjs` e `python teste_puxar.py` |
+| [`conselho`](conselho) | Python, Codex CLI ou Gemini CLI | o outro revisor; a skill do Claude Code | `python -m unittest test_conselho` |
+| [`n8n`](n8n) | n8n em Docker, `discord-aprovacoes` para avisos e aprovações | a [`sonda`](n8n/sonda), só para os tokens e os prazos | execução à mão no n8n, com `[teste]` |
 
 <div align="right">
 
@@ -97,7 +105,7 @@ O que mudou em cada versão está no [CHANGELOG](CHANGELOG.md).
 ## FAQ
 
 **Preciso de tudo isto?**
-Não. O `discord-aprovacoes` é a base; o resto é à escolha. Os workflows de *uptime* e prazos, por exemplo, só precisam dele e do n8n.
+Não. O `conselho` e o `recetor-webhooks-worker` funcionam sozinhos. Os outros usam o `discord-aprovacoes` para avisar e pedir aprovação. Os workflows de *uptime* e prazos, por exemplo, só precisam dele e do n8n.
 
 **Posso usar o bot que já tenho no servidor?**
 Podes: o serviço liga-se como uma segunda sessão com `Intents.none()` e só trata os botões com o seu prefixo. Os cuidados estão no [README do discord-aprovacoes](discord-aprovacoes#opção-b--uma-segunda-sessão-de-um-bot-que-já-tens). Se não quiseres pensar nisso, cria um bot só para isto.
